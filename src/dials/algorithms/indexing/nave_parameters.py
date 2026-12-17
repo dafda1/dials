@@ -103,6 +103,12 @@ class NaveParameters:
             )  # params.refinement.domain_size_lower_limit
 
             d_estimate = max(s_ang, lower_limit_domain_size)
+            #debug info
+            logger.info("\ndafda debug:")
+            logger.info(dspacings)
+            logger.info(excursion_rad)
+            logger.info(abs(2.0 * solution[1]))
+            logger.info(d_estimate)
             M = minimizer(
                 d_i=dspacings,
                 psi_i=excursion_rad,
