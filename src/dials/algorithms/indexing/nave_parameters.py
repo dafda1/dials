@@ -109,12 +109,16 @@ class NaveParameters:
             logger.info(excursion_rad)
             logger.info(abs(2.0 * solution[1]))
             logger.info(d_estimate)
-            M = minimizer(
-                d_i=dspacings,
-                psi_i=excursion_rad,
-                eta_rad=abs(2.0 * solution[1]),
-                Deff=d_estimate,
-            )
+            #do try except here
+            try:
+                M = minimizer(
+                    d_i=dspacings,
+                    psi_i=excursion_rad,
+                    eta_rad=abs(2.0 * solution[1]),
+                    Deff=d_estimate,
+                )
+            except (Sorry, ValueError) as e:
+                raise DialsIndexError(e)
             logger.info(
                 "ML: mosaicity FW=%4.2f deg, Dsize=%5.0fA on %d spots",
                 M.x[1] * 180.0 / math.pi,
