@@ -142,7 +142,7 @@ def index_one(
         )
         try:
             idxr.index()
-        except (DialsIndexError, AssertionError, Sorry) as e:
+        except (DialsIndexError, AssertionError) as e:
             logger.info(
                 f"Image {image_no + 1}: Failed to index with {method} method, error: {e}"
             )
